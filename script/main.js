@@ -2,18 +2,71 @@ let audioUrl = ""
 let audio = null
 let isPlaying = false
 
+// 立即设置默认CSS变量，确保页面加载时就有正确的值
+document.documentElement.style.setProperty('--playButtonImage', "url('/img/play.png')")
+document.documentElement.style.setProperty('--pauseButtonImage', "url('/img/pause.png')")
+document.documentElement.style.setProperty('--playPauseScale', '0.5')
+
+// 动态生成气球
+const generateBalloons = (balloonConfig) => {
+  const balloonsContainer = document.querySelector('.baloons')
+  balloonsContainer.innerHTML = '' // 清空现有内容
+  
+  // 如果没有配置，使用默认配置
+  if (!balloonConfig) {
+    balloonConfig = {
+      images: ["img/ballon1.png", "img/ballon2.png", "img/ballon3.png"],
+      count: 33,
+      scale: 0.75
+    }
+  }
+  
+  // 设置气球缩放
+  if (balloonConfig.scale) {
+    document.documentElement.style.setProperty('--balloonScale', balloonConfig.scale)
+  }
+  
+  // 生成指定数量的气球
+  for (let i = 0; i < balloonConfig.count; i++) {
+    const img = document.createElement('img')
+    // 轮流使用不同的气球图片
+    const imageIndex = i % balloonConfig.images.length
+    img.src = balloonConfig.images[imageIndex]
+    img.alt = `气球${imageIndex + 1}`
+    balloonsContainer.appendChild(img)
+  }
+}
+
 // Import the data to customize and insert them into page
 const fetchData = () => {
   fetch("customize.json")
     .then(data => data.json())
     .then(data => {
-      dataArr = Object.keys(data)
-      dataArr.map(customData => {
+      let dataArr = Object.keys(data)
+      dataArr.forEach(customData => {
         if (data[customData] !== "") {
-          if (customData === "imagePath") {
+          if (customData === "imagePath" || customData === "hatImage" || customData === "faviconImage") {
             document
               .querySelector(`[data-node-name*="${customData}"]`)
               .setAttribute("src", data[customData])
+          } else if (customData === "balloons") {
+            // 动态生成气球
+            generateBalloons(data[customData])
+          } else if (customData === "hatScale") {
+            // 设置帽子缩放
+            document.documentElement.style.setProperty('--hatScale', data[customData])
+          } else if (customData === "faviconScale") {
+            // 设置favicon缩放
+            document.documentElement.style.setProperty('--faviconScale', data[customData])
+          } else if (customData === "playPauseScale") {
+            // 设置播放按钮缩放
+            document.documentElement.style.setProperty('--playPauseScale', data[customData])
+          } else if (customData === "playButtonImage") {
+            // 设置播放按钮图片
+            document.documentElement.style.setProperty('--playButtonImage', `url('${data[customData]}')`)
+          } else if (customData === "pauseButtonImage") {
+            // 设置暂停按钮图片
+            document.documentElement.style.setProperty('--pauseButtonImage', `url('${data[customData]}')`);
           } else if (customData === "fonts") {
             data[customData].forEach(font => {
               const link = document.createElement('link')
@@ -219,7 +272,7 @@ const animationTimeline = () => {
     )
     .staggerFromTo(
       ".baloons img",
-      2.5,
+      5.0,
       {
         opacity: 0.9,
         y: 1400
@@ -228,7 +281,7 @@ const animationTimeline = () => {
         opacity: 1,
         y: -1000
       },
-      0.2
+      0.4
     )
     .from(
       ".lydia-dp",
@@ -314,9 +367,6 @@ const animationTimeline = () => {
       "+=1"
     )
 
-  // tl.seek("currentStep");
-  // tl.timeScale(2);
-
   // Restart Animation on click
   const replyBtn = document.getElementById("replay")
   replyBtn.addEventListener("click", () => {
@@ -327,6 +377,15 @@ const animationTimeline = () => {
 
 // Run fetch and animation in sequence
 fetchData()
+
+// 确保播放按钮在DOM加载完成后立即可见
+document.addEventListener('DOMContentLoaded', function() {
+  const playPauseButton = document.getElementById('playPauseButton')
+  if (playPauseButton) {
+    playPauseButton.style.opacity = '1'
+    playPauseButton.style.visibility = 'visible'
+  }
+})
 
 const playPauseButton = document.getElementById('playPauseButton')
 
