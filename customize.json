@@ -36,6 +36,7 @@
   "hatScale": 0.75,
   "faviconImage": "img/favicon.png",
   "faviconScale": 0.75,
+  "lydiaScale": 0.3,
   "playButtonImage": "img/play.png",
   "pauseButtonImage": "img/pause.png",
   "playPauseScale": 0.5

@@ -9,6 +9,7 @@ html {
   --hatScale: 0.75;
   --faviconScale: 0.75;
   --playPauseScale: 0.5;
+  --lydiaScale: 0.3;
 }
 
 body {
@@ -142,6 +143,14 @@ canvas {
   display: inline-block;
   max-width: 100%;
   height: auto;
+}
+
+.lydia-dp {
+  width: calc(100% * var(--lydiaScale, 0.3));
+  height: auto;
+  max-width: calc(100% * var(--lydiaScale, 0.3));
+  display: block;
+  margin: 0 auto 20px auto; /* 添加底部边距，确保不遮盖下面内容 */
 }
 
 .six .hat {

@@ -6,6 +6,7 @@ let isPlaying = false
 document.documentElement.style.setProperty('--playButtonImage', "url('/img/play.png')")
 document.documentElement.style.setProperty('--pauseButtonImage', "url('/img/pause.png')")
 document.documentElement.style.setProperty('--playPauseScale', '0.5')
+document.documentElement.style.setProperty('--lydiaScale', '0.3')
 
 // 动态生成气球
 const generateBalloons = (balloonConfig) => {
@@ -58,6 +59,9 @@ const fetchData = () => {
           } else if (customData === "faviconScale") {
             // 设置favicon缩放
             document.documentElement.style.setProperty('--faviconScale', data[customData])
+          } else if (customData === "lydiaScale") {
+            // 设置lydia图片缩放
+            document.documentElement.style.setProperty('--lydiaScale', data[customData])
           } else if (customData === "playPauseScale") {
             // 设置播放按钮缩放
             document.documentElement.style.setProperty('--playPauseScale', data[customData])
@@ -287,7 +291,7 @@ const animationTimeline = () => {
       ".lydia-dp",
       0.5,
       {
-        scale: 3.5,
+        scale: 1.0, // 从正常大小开始动画
         opacity: 0,
         x: 25,
         y: -25,
